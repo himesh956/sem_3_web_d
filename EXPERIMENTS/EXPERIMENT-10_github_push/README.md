@@ -1,22 +1,22 @@
 ﻿# Experiment 10: Push MongoDB + Express project to GitHub
 
-The MongoDB + Express project (Experiment 09) is pushed to this repository.
+The MongoDB + Express project (Experiment 09) is pushed to this repository with a proper README, .gitignore and a clean folder structure.
 
 ## Checklist
 
-- [x] Proper README.md (root README and README inside each project folder)
+- [x] Proper README.md (root README and a README inside every project folder)
 - [x] .gitignore included (node_modules/, .env, *.log)
 - [x] Clean folder structure
 - [x] Meaningful commit messages (feat, refactor, docs, chore)
 
-## Folder structure
+## Repository structure
 
     sem_3_web_d/
     ├── README.md
     ├── .gitignore
-    ├── ASSIGNMENTS/    assignment submissions
-    ├── CLASS_WORK/     classroom practice
-    └── EXPERIMENTS/    lab experiments 01 to 10
+    ├── ASSIGNMENTS/     assignments 01 to 05
+    ├── CLASS_WORK/      classroom practice
+    └── EXPERIMENTS/     lab experiments 01 to 10
 
 ## Project location
 
@@ -31,3 +31,13 @@ experiment_09_commit_history.txt contains the git commit history of the project.
     git add <folder>
     git commit -m "feat: ..."
     git push origin main
+
+## Commit message convention
+
+| Prefix | Meaning |
+|--------|---------|
+| feat | New feature or new work added |
+| refactor | Move or rename files and folders |
+| docs | README and documentation |
+| chore | Config, gitignore, dependencies |
+| fix | Bug fix |
