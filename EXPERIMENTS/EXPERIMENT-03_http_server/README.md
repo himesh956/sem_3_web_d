@@ -1,8 +1,17 @@
-﻿# Experiment 03
+﻿# Experiment 03: Basic HTTP server
 
-Basic HTTP server using http.createServer() that responds with Hello World and returns headers and status code.
+## Aim
+
+Create a basic HTTP server using http.createServer(), respond with "Hello World" and return headers and status code.
+
+## Files
+
+| File | Purpose |
+|------|---------|
+| server.js | HTTP server created with the built-in http module |
 
 ## How to Run
 
-    npm install   (only if package.json is present)
-    node <filename>.js
+    node server.js
+
+Then open the URL printed in the terminal in the browser.
