@@ -8,6 +8,7 @@ Coursework archive for Web Development (Node.js, Express, GraphQL, REST APIs, Mo
     ├── ASSIGNMENTS/     assignments 01 to 05
     ├── EXPERIMENTS/     lab experiments 01 to 10
     ├── CLASS_WORK/      classroom practice
+    ├── CERTIFICATE_FULL_STACK/   Full Stack Developer course certificate
     ├── .gitignore
     └── README.md
 
@@ -36,6 +37,10 @@ Coursework archive for Web Development (Node.js, Express, GraphQL, REST APIs, Mo
 | 09 | REST API using Express and MongoDB |
 | 10 | Push MongoDB + Express project to GitHub |
 
+## Certificate
+
+Free Full Stack Developer Course (Simplilearn SkillUP), completed on 29 December 2026. See the CERTIFICATE_FULL_STACK folder.
+
 ## Technologies
 
 JavaScript, Node.js, Express.js, GraphQL (express-graphql), MongoDB (Mongoose), HTML and CSS, Git and GitHub
@@ -49,3 +54,4 @@ JavaScript, Node.js, Express.js, GraphQL (express-graphql), MongoDB (Mongoose), 
 Projects that use MongoDB need MongoDB running locally on `mongodb://127.0.0.1:27017`. Never commit `.env` files, use `.env.example` instead.
 
 Himesh
+
