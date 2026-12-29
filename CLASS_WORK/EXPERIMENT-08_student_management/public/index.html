@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management</title>
+</head>
+<body>
+
+    <h2>Student Management System</h2>
+
+    <button onclick="insertStudents()">
+        Insert 5 Students
+    </button>
+
+    <h3>Student Records</h3>
+
+    <div id="result"></div>
+
+    <script>
+        async function insertStudents() {
+
+            const students = [
+                { name: "Himesh", rollNo: 101, branch: "CSE", age: 20 },
+                { name: "Rahul", rollNo: 102, branch: "CSE", age: 21 },
+                { name: "Aman", rollNo: 103, branch: "IT", age: 20 },
+                { name: "Rohit", rollNo: 104, branch: "ECE", age: 21 },
+                { name: "Priya", rollNo: 105, branch: "CSE", age: 20 }
+            ];
+
+            try {
+                for (const student of students) {
+                    await fetch('http://localhost:3000/insert', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(student)
+                    });
+                }
+
+                alert("5 Students Inserted Successfully!");
+
+                showStudents();
+
+            } catch (error) {
+                console.log(error);
+            }
+        }
+
+        async function showStudents() {
+
+            const res = await fetch('http://localhost:3000/students');
+
+            const data = await res.json();
+
+            document.getElementById('result').innerHTML =
+                data.map(student => `
+                    <p>
+                        Name: ${student.name},
+                        Roll No: ${student.rollNo},
+                        Branch: ${student.branch},
+                        Age: ${student.age}
+                    </p>
+                `).join('');
+        }
+
+        showStudents();
+    </script>
+
+</body>
+</html>
