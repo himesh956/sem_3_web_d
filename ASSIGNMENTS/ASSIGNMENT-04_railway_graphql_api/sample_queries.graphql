@@ -1,0 +1,61 @@
+﻿# Paste these one by one in GraphiQL (http://localhost:4001/graphql)
+
+# 1. Search trains by route and check live seats
+query SearchTrains {
+  searchTrains(source: "New Delhi", destination: "Bhopal") {
+    id
+    trainNumber
+    name
+    source
+    destination
+    availableSeats
+  }
+}
+
+# 2. Book a ticket (copy the pnr from the response)
+mutation BookTicket {
+  bookTicket(input: {
+    trainNumber: "12002"
+    passengerName: "Rahul"
+    passengerAge: 21
+    seatClass: AC_3
+  }) {
+    pnr
+    status
+    seatClass
+    train { name availableSeats }
+    passenger { name age }
+  }
+}
+
+# 3. Fetch booking with nested train and passenger (replace PNR)
+query BookingByPNR {
+  bookingByPNR(pnr: "PASTE_PNR_HERE") {
+    pnr
+    status
+    seatClass
+    train { trainNumber name source destination availableSeats }
+    passenger { name age bookings { pnr status } }
+  }
+}
+
+# 4. Cancel booking, seat count goes back up (replace PNR)
+mutation CancelTicket {
+  cancelTicket(pnr: "PASTE_PNR_HERE") {
+    pnr
+    status
+    train { name availableSeats }
+  }
+}
+
+# 5. Error case: train 12615 has 0 seats
+mutation NoSeats {
+  bookTicket(input: {
+    trainNumber: "12615"
+    passengerName: "Rahul"
+    passengerAge: 21
+    seatClass: SLEEPER
+  }) {
+    pnr
+  }
+}
